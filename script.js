@@ -1,0 +1,6 @@
+let found=0;
+function start(){loading.style.display='none';app.classList.remove('hidden');makeStars();}
+const msgs=['You make games more fun!','Stay whimsical!','Never lose your kindness!','+100 Luck!','Achievement!','You are appreciated!','Keep smiling!','Happy Birthday!','Infinite Respawns!','Best Friend DLC'];
+function makeStars(){for(let i=0;i<10;i++){let s=document.createElement('div');s.className='star';s.textContent='⭐';s.onclick=()=>{if(s.dataset.f)return;s.dataset.f=1;found++;alert(msgs[i]);count.textContent=`${found} / 10 found`;if(found===10)confetti()};stars.appendChild(s);}}
+function confetti(){const c=document.getElementById('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let p=[...Array(200)].map(()=>({x:Math.random()*c.width,y:-20*Math.random(),vy:2+Math.random()*4}));
+(function a(){x.clearRect(0,0,c.width,c.height);p.forEach(o=>{o.y+=o.vy;x.fillStyle=`hsl(${Math.random()*360},100%,60%)`;x.fillRect(o.x,o.y,5,8)});if(p.some(o=>o.y<c.height))requestAnimationFrame(a)})();}
